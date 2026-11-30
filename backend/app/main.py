@@ -2,13 +2,13 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from .config import settings
-from .routers import accounts, customer, mt5
+from .routers import accounts, admin, customer, mt5
 
 app = FastAPI(
     title="Exness Simulator - Broker API",
     description="Independent trading simulator. Not affiliated with or endorsed by Exness or MetaQuotes. "
     "All accounts, trades and balances are simulated.",
-    version="0.1.0",
+    version="0.2.0",
 )
 
 app.add_middleware(
@@ -22,6 +22,7 @@ app.add_middleware(
 PREFIX = "/api/v1"
 app.include_router(customer.router, prefix=PREFIX)
 app.include_router(accounts.router, prefix=PREFIX)
+app.include_router(admin.router, prefix=PREFIX)
 app.include_router(mt5.router, prefix=PREFIX)
 
 
