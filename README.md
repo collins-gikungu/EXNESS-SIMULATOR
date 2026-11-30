@@ -2,18 +2,30 @@
 
 An Exness-inspired **demo broker** website. It creates and manages virtual trading accounts that a separate MT5-style trading platform logs into.
 
-> Everything here is a simulation. There is no real Exness account, no real MT5 server and no real money.
+> Independent trading simulator. Not affiliated with or endorsed by Exness or MetaQuotes. All accounts, trades and balances are simulated.
 
-## Planned scope
+## Layout
 
-- Client registration / login
-- Create trading accounts and choose an account type
-- Generated account number (login) and trading password
-- Server assignment (`Exness-MT5-Simulator`)
-- Virtual starting balance (e.g. $10,000)
-- Client dashboard to manage accounts
-- Shared backend + database consumed by the MT5 clone (balances, orders, positions, history)
+- `backend/` FastAPI + SQLAlchemy + PostgreSQL broker API (this commit: foundation)
+- `docs/INTEGRATION_CONTRACT.md` draft contract with the MT5 developer
+- `broker-frontend/` Next.js site (coming next)
+
+## Run the backend (Windows PowerShell)
+
+```powershell
+cd backend
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+copy .env.example .env   # set DATABASE_URL (create the empty database first)
+python -m app.init_db --admin you@example.com
+uvicorn app.main:app --reload --port 8000
+```
+
+Open http://localhost:8000/docs for the interactive API.
 
 ## Status
 
-Repository initialised. Scaffold coming next.
+Implemented: customer register/login/logout/me/dashboard, multi-account creation with initial ledger funding, account list/detail/rename/password reset/archive, ledger views, MT5 auth + balance endpoints, DB-enforced append-only ledger, audit logging.
+
+Not yet: admin endpoints (funding, users, audit), password reset by email, Alembic migrations, tests, frontend.
