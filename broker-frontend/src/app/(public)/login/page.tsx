@@ -18,8 +18,8 @@ export default function LoginPage() {
     setBusy(true);
     setError(null);
     try {
-      await login(email, password);
-      router.push('/personal-area');
+      const u = await login(email, password);
+      router.push(u.role === 'admin' ? '/admin' : '/personal-area');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Sign in failed');
     } finally {
