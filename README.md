@@ -6,26 +6,23 @@ An Exness-inspired **demo broker** website. It creates and manages virtual tradi
 
 ## Layout
 
-- `backend/` FastAPI + SQLAlchemy + PostgreSQL broker API (this commit: foundation)
-- `docs/INTEGRATION_CONTRACT.md` draft contract with the MT5 developer
-- `broker-frontend/` Next.js site (coming next)
+- `broker-frontend/` **the deliverable**: Next.js + TypeScript + Tailwind broker site (port 3001). Runs on mock data with no backend. See its README.
+- `docs/INTEGRATION_CONTRACT.md` draft API contract to agree with the MT5 developer.
+- `backend/` an early **reference sketch** of broker logic (ledger, idempotency, funding). It defines its own models, so it is **not** to be run against the shared PostgreSQL database. It will be reconciled with the existing shared backend and Alembic migrations when the projects are merged.
 
-## Run the backend (Windows PowerShell)
+## Run the frontend
 
 ```powershell
-cd backend
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-copy .env.example .env   # set DATABASE_URL (create the empty database first)
-python -m app.init_db --admin you@example.com
-uvicorn app.main:app --reload --port 8000
+cd broker-frontend
+npm install
+copy .env.example .env.local
+npm run dev
 ```
 
-Open http://localhost:8000/docs for the interactive API.
+Open http://localhost:3001
 
 ## Status
 
-Implemented: customer register/login/logout/me/dashboard, multi-account creation with initial ledger funding, account list/detail/rename/password reset/archive, ledger views, MT5 auth + balance endpoints, DB-enforced append-only ledger, audit logging.
+Built: public site, registration/login, Personal Area (overview, accounts, create account, credentials, settings, archive, ledger, transactions).
 
-Not yet: admin endpoints (funding, users, audit), password reset by email, Alembic migrations, tests, frontend.
+Not yet: admin dashboard, profile editing, password reset (backend), tests, real-API integration.
