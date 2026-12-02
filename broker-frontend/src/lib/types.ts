@@ -122,6 +122,8 @@ export interface Api {
   login(email: string, password: string): Promise<User>;
   logout(): Promise<void>;
   me(): Promise<User>;
+  updateProfile(i: { full_name: string }): Promise<User>;
+  changePassword(i: { current_password: string; new_password: string }): Promise<void>;
   requestPasswordReset(email: string): Promise<void>;
   dashboard(): Promise<Dashboard>;
   listAccountTypes(): Promise<AccountTypeInfo[]>;

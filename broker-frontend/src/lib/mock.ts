@@ -144,6 +144,26 @@ export const mockApi: Api = {
   async me() {
     return strip(current(load()));
   },
+  async updateProfile(i) {
+    const db = load();
+    const u = current(db);
+    const name = i.full_name.trim();
+    if (!name || name.length > 120) throw new ApiError(422, 'Name must be between 1 and 120 characters');
+    u.full_name = name;
+    audit(db, u, 'customer.profile_update', 'user', u.id, { fields: ['full_name'] });
+    save(db);
+    return strip(u);
+  },
+  async changePassword(i) {
+    const db = load();
+    const u = current(db);
+    if (u.pw !== (await sha(i.current_password))) throw new ApiError(403, 'Current password is incorrect');
+    if (i.new_password.length < 8) throw new ApiError(422, 'New password must be at least 8 characters');
+    if (i.new_password === i.current_password) throw new ApiError(422, 'New password must be different from the current one');
+    u.pw = await sha(i.new_password);
+    audit(db, u, 'customer.password_change', 'user', u.id); // values are never logged
+    save(db);
+  },
   async requestPasswordReset() {
     return;
   },

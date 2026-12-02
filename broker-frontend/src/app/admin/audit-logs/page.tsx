@@ -5,8 +5,9 @@ import { dt } from '@/lib/format';
 import { useAsync } from '@/lib/useAsync';
 
 const ACTIONS = [
-  'customer.register', 'customer.login', 'customer.login_failed', 'account.create', 'account.update', 'account.archive',
-  'account.suspend', 'account.reactivate', 'funding.admin_credit', 'funding.admin_debit', 'funding.admin_adjustment',
+  'customer.register', 'customer.login', 'customer.login_failed', 'customer.profile_update', 'customer.password_change',
+  'account.create', 'account.update', 'account.archive', 'account.suspend', 'account.reactivate',
+  'funding.admin_credit', 'funding.admin_debit', 'funding.admin_adjustment',
   'account_type.update', 'trading_condition.update',
 ];
 

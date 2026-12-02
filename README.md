@@ -24,6 +24,6 @@ Open http://localhost:3001
 
 ## Status
 
-Built: public site, registration/login, Personal Area, administrator dashboard (customers, accounts, suspend/reactivate, virtual funding, transactions, audit logs, account types, trading conditions). All on mock data.
+Built: public site, registration/login, Personal Area (including profile and website password change), administrator dashboard (customers, accounts, suspend/reactivate, virtual funding, transactions, audit logs, account types, trading conditions). All on mock data.
 
-Not yet: profile editing, tests, real-API integration.
+Not yet: tests, real-API integration.

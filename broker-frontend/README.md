@@ -40,10 +40,10 @@ To reset the mock data, clear this site's localStorage in your browser developer
 ## Structure
 
 - `src/app/(public)/` public site and login/register
-- `src/app/personal-area/` customer dashboard (guarded)
+- `src/app/personal-area/` customer dashboard (guarded), including profile and website password change
 - `src/app/admin/` administrator dashboard (guarded, admin role only)
 - `src/lib/` API client, mock, types, static content
 
 ## Not built yet
 
-Profile editing and website password change (need contract additions), tests, real-API integration testing.
+Tests, real-API integration testing, password-reset confirmation page (needs the backend route).

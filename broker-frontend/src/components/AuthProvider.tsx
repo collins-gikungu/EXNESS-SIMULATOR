@@ -13,6 +13,7 @@ interface AuthCtx {
   loading: boolean;
   login: (email: string, password: string) => Promise<User>;
   register: (i: RegisterInput) => Promise<User>;
+  updateProfile: (fullName: string) => Promise<User>;
   logout: () => Promise<void>;
 }
 
@@ -37,6 +38,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setUser(u);
     return u;
   }, []);
+  const updateProfile = useCallback(async (fullName: string) => {
+    const u = await api.updateProfile({ full_name: fullName });
+    setUser(u);
+    return u;
+  }, []);
   const logout = useCallback(async () => {
     try {
       await api.logout();
@@ -45,7 +51,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
-  return <Ctx.Provider value={{ user, loading, login, register, logout }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ user, loading, login, register, updateProfile, logout }}>{children}</Ctx.Provider>;
 }
 
 export function useAuth() {

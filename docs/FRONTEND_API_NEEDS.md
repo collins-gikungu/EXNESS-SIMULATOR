@@ -12,9 +12,10 @@ Admin: `GET /admin/dashboard`, `GET /admin/users`, `GET /admin/accounts`, `POST 
 
 | Method | Path | Why |
 |---|---|---|
-| POST | `/customer/password-reset/request` | Password reset workflow (brief section B) |
-| POST | `/customer/password-reset/confirm` | Same |
-| PATCH | `/customer/me` and a password-change route | Profile and security settings (not built in the UI yet) |
+| PATCH | `/customer/me` | Profile management. Body `{full_name}`. Email is not editable |
+| POST | `/customer/password/change` | Website password change. Body `{current_password, new_password}`. 204 on success, 403 if the current password is wrong. Must not touch any trading-account password |
+| POST | `/customer/password-reset/request` | Password reset workflow (brief section B). Always responds the same way so accounts cannot be enumerated |
+| POST | `/customer/password-reset/confirm` | Same. Not used by the UI yet |
 | GET | `/account-types` | Customer account-creation form needs active account types and limits |
 | POST | `/admin/accounts/{id}/suspend` and `/reactivate` | Suspension and reactivation. Body `{reason}` |
 | GET | `/admin/accounts/{id}/ledger` | Admin view of any account ledger |
@@ -27,7 +28,7 @@ Admin: `GET /admin/dashboard`, `GET /admin/users`, `GET /admin/accounts`, `POST 
 - Money values are decimal **strings**.
 - Funding body: `{account_id, amount, reason, idempotency_key}`. `reason` is mandatory (min 5 chars). Response: `{entry, balance, replayed}`.
 - Account: `{id, login, nickname, account_type, currency, leverage, status, broker, server, environment, balance, created_at}`.
-- Audit log: `{id, actor_id, actor_email?, action, entity, entity_id, meta, ip, created_at}`. Action names used by the filter: `customer.register`, `customer.login`, `account.create`, `account.update`, `account.archive`, `account.suspend`, `account.reactivate`, `funding.admin_credit`, `funding.admin_debit`, `funding.admin_adjustment`, `account_type.update`, `trading_condition.update`.
+- Audit log: `{id, actor_id, actor_email?, action, entity, entity_id, meta, ip, created_at}`. Passwords and tokens must never appear in `meta`. Action names used by the filter: `customer.register`, `customer.login`, `customer.login_failed`, `customer.profile_update`, `customer.password_change`, `account.create`, `account.update`, `account.archive`, `account.suspend`, `account.reactivate`, `funding.admin_credit`, `funding.admin_debit`, `funding.admin_adjustment`, `account_type.update`, `trading_condition.update`.
 - Errors: FastAPI style `{detail: string | [{msg}]}`.
 - Auth: HttpOnly session cookie, `credentials: include`, CORS origin `http://localhost:3001`.
 
