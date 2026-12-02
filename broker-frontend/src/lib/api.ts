@@ -25,14 +25,27 @@ async function http<T>(path: string, init: Init = {}): Promise<T> {
   return res.json();
 }
 
-// Paths follow docs/INTEGRATION_CONTRACT.md. Adjust here once final routes are agreed with the MT5 developer.
+const qs = (o: Record<string, string | undefined>) => {
+  const p = new URLSearchParams();
+  Object.entries(o).forEach(([k, v]) => {
+    if (v) p.set(k, v);
+  });
+  const s = p.toString();
+  return s ? `?${s}` : '';
+};
+
+// Paths follow docs/INTEGRATION_CONTRACT.md and docs/FRONTEND_API_NEEDS.md.
+// Adjust here once final routes are agreed with the MT5 developer.
 const realApi: Api = {
   register: (i) => http('/customer/register', { method: 'POST', body: JSON.stringify(i) }),
   login: (email, password) => http('/customer/login', { method: 'POST', body: JSON.stringify({ email, password }) }),
   logout: () => http('/customer/logout', { method: 'POST' }),
   me: () => http('/customer/me'),
+  updateProfile: (i) => http('/customer/me', { method: 'PATCH', body: JSON.stringify(i) }),
+  changePassword: (i) => http('/customer/password/change', { method: 'POST', body: JSON.stringify(i) }),
   requestPasswordReset: (email) => http('/customer/password-reset/request', { method: 'POST', body: JSON.stringify({ email }) }),
   dashboard: () => http('/customer/dashboard'),
+  listAccountTypes: () => http('/account-types'),
   listAccounts: (inc) => http(`/accounts${inc ? '?include_archived=true' : ''}`),
   getAccount: (id) => http(`/accounts/${id}`),
   createAccount: (i) => http('/accounts', { method: 'POST', body: JSON.stringify(i), idempotency: true }),
@@ -40,6 +53,19 @@ const realApi: Api = {
   archiveAccount: (id) => http(`/accounts/${id}/archive`, { method: 'POST' }),
   accountLedger: (id) => http(`/accounts/${id}/ledger`),
   transactions: () => http('/transactions'),
+
+  adminDashboard: () => http('/admin/dashboard'),
+  adminUsers: (q) => http(`/admin/users${qs({ q })}`),
+  adminAccounts: (q, status) => http(`/admin/accounts${qs({ q, status })}`),
+  adminSetStatus: (id, action, reason) => http(`/admin/accounts/${id}/${action}`, { method: 'POST', body: JSON.stringify({ reason }) }),
+  adminFund: (kind, i) => http(`/admin/funding/${kind}`, { method: 'POST', body: JSON.stringify(i) }),
+  adminAccountLedger: (id) => http(`/admin/accounts/${id}/ledger`),
+  adminTransactions: () => http('/admin/transactions'),
+  adminAuditLogs: (action) => http(`/admin/audit-logs${qs({ action })}`),
+  adminAccountTypes: () => http('/admin/account-types'),
+  adminUpdateAccountType: (slug, patch) => http(`/admin/account-types/${slug}`, { method: 'PATCH', body: JSON.stringify(patch) }),
+  adminConditions: () => http('/admin/trading-conditions'),
+  adminUpdateCondition: (symbol, patch) => http(`/admin/trading-conditions/${symbol}`, { method: 'PATCH', body: JSON.stringify(patch) }),
 };
 
 export const api: Api = USE_MOCK ? mockApi : realApi;

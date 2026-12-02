@@ -31,6 +31,7 @@ export default function PersonalAreaLayout({ children }: { children: React.React
         <div className='mx-auto flex max-w-6xl items-center justify-between px-4 py-3'>
           <Link href='/' className='font-bold'>Exness Simulator</Link>
           <div className='flex items-center gap-3 text-sm'>
+            {user.role === 'admin' && <Link href='/admin' className='btn btn-primary'>Administrator</Link>}
             <span className='hidden text-slate-300 sm:inline'>{user.email}</span>
             <button className='btn btn-ghost !border-white/30 !text-white hover:!bg-white/10' onClick={async () => { await logout(); router.push('/'); }}>Sign out</button>
           </div>
