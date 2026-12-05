@@ -17,6 +17,22 @@ npm run dev
 
 Open http://localhost:3001
 
+## Tests
+
+```powershell
+npm test          # run once
+npm run test:watch
+```
+
+Vitest, no browser needed. Four suites in `tests/` (55 tests, all passing):
+
+- `mock.customer.test.ts` registration, login/logout, profile, website password change, account creation (unique login/UUID, broker identity, initial ledger entry), validation, ownership isolation, archive rules, no plaintext passwords stored.
+- `mock.admin.test.ts` role-based access (customers get 403, anonymous gets 401), credit/debit/adjust, mandatory reason, amount validation, no negative balances, idempotency (replay applies once, key reuse with a different operation is rejected), append-only ledger and derived balance, audit records (and that they never contain passwords), suspend/reactivate, search, account-type and trading-condition configuration.
+- `api-client.test.ts` the real API client against a mocked `fetch`: URLs, methods, cookies, JSON bodies, error parsing, `Idempotency-Key` header, route paths.
+- `content.test.ts` the required disclaimer text and broker identity (Exness Simulator / Exness-MT5-Simulator / SIMULATED).
+
+These test the mock backend and the API client. They do **not** test the real FastAPI backend: the same business rules (funding, ledger, ownership, roles) must be re-tested there, and `api-client.test.ts` is where route changes agreed with the MT5 developer get locked in.
+
 ## Mock mode vs real API
 
 - `NEXT_PUBLIC_USE_MOCK=true` (default): everything is stored in your browser (localStorage). Register any email, open accounts, see the initial 10,000.00 virtual balance in the ledger. No backend required.
@@ -43,7 +59,8 @@ To reset the mock data, clear this site's localStorage in your browser developer
 - `src/app/personal-area/` customer dashboard (guarded), including profile and website password change
 - `src/app/admin/` administrator dashboard (guarded, admin role only)
 - `src/lib/` API client, mock, types, static content
+- `tests/` Vitest suites
 
 ## Not built yet
 
-Tests, real-API integration testing, password-reset confirmation page (needs the backend route).
+Real-API integration testing, password-reset confirmation page (needs the backend route), component/browser tests.
