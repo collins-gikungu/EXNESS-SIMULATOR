@@ -31,3 +31,32 @@
     @apply rounded-xl border border-slate-200 bg-white p-5 shadow-sm;
   }
 }
+
+/* Hero backdrop: original 3D rings that rotate and morph between a circle and a rounded square. */
+@keyframes hx-rotate {
+  from { transform: rotateX(64deg) rotateZ(0deg); }
+  to { transform: rotateX(64deg) rotateZ(360deg); }
+}
+@keyframes hx-morph {
+  0%, 100% { border-radius: 50%; }
+  50% { border-radius: 22%; }
+}
+.hx-stage {
+  perspective: 1400px;
+}
+.hx-ring {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  border-style: solid;
+  transform-style: preserve-3d;
+  animation-name: hx-rotate, hx-morph;
+  animation-timing-function: linear, ease-in-out;
+  animation-iteration-count: infinite, infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hx-ring {
+    animation: none;
+    transform: rotateX(64deg);
+  }
+}
