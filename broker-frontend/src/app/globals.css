@@ -4,25 +4,25 @@
 
 @layer base {
   body {
-    @apply bg-white text-slate-800 antialiased;
+    @apply bg-white text-ink antialiased;
   }
 }
 
 @layer components {
   .btn {
-    @apply inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center rounded-md px-6 py-3 text-[15px] font-medium transition disabled:cursor-not-allowed disabled:opacity-50;
   }
   .btn-primary {
     @apply bg-brand text-ink hover:bg-brand-dark;
   }
   .btn-ghost {
-    @apply border border-slate-300 text-slate-700 hover:bg-slate-50;
+    @apply bg-slate-100 text-ink hover:bg-slate-200;
   }
   .btn-danger {
-    @apply border border-red-300 text-red-700 hover:bg-red-50;
+    @apply border border-red-300 bg-white text-red-700 hover:bg-red-50;
   }
   .input {
-    @apply w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-ink focus:outline-none focus:ring-1 focus:ring-ink;
+    @apply w-full rounded-md border border-slate-300 bg-white px-3 py-2.5 text-sm focus:border-ink focus:outline-none focus:ring-1 focus:ring-ink;
   }
   .label {
     @apply mb-1 block text-sm font-medium text-slate-700;
