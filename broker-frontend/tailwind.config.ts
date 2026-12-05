@@ -4,7 +4,11 @@ const config: Config = {
   content: ['./src/**/*.{ts,tsx}'],
   theme: {
     extend: {
-      colors: { ink: '#0b1220', brand: { DEFAULT: '#f5c400', dark: '#d9ac00' } },
+      colors: {
+        ink: '#141d22',
+        navy: '#0a1122',
+        brand: { DEFAULT: '#ffe600', dark: '#e8d000' },
+      },
     },
   },
   plugins: [],

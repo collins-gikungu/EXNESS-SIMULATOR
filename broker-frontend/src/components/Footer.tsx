@@ -1,33 +1,38 @@
 import Link from 'next/link';
 import { DISCLAIMER } from '@/lib/content';
+import { Logo } from './Logo';
+
+const cols: { t: string; l: [string, string][] }[] = [
+  { t: 'Accounts', l: [['Account types', '/accounts'], ['Open an account', '/register'], ['Sign in', '/login']] },
+  { t: 'Conditions', l: [['Trading conditions', '/conditions'], ['Leverage and spreads', '/conditions']] },
+  { t: 'Markets', l: [['Forex', '/markets'], ['Metals', '/markets'], ['Indices', '/markets'], ['Energies', '/markets'], ['Crypto', '/markets']] },
+  { t: 'Platforms', l: [['MT5 Simulator', '/platforms'], ['How to connect', '/platforms']] },
+  { t: 'Resources', l: [['Help and support', '/help'], ['FAQ', '/help']] },
+];
 
 export function Footer() {
   return (
-    <footer className='bg-ink text-slate-300'>
-      <div className='mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-3'>
-        <div>
-          <p className='font-bold text-white'>Exness Simulator</p>
-          <p className='mt-2 text-sm'>A simulated broker experience for practising on the MT5 Simulator terminal.</p>
+    <footer className='border-t border-slate-200 bg-white'>
+      <div className='mx-auto max-w-5xl px-4 py-14'>
+        <Logo />
+        <div className='mt-8 grid grid-cols-2 gap-8 text-sm sm:grid-cols-3 md:grid-cols-5'>
+          {cols.map((c) => (
+            <div key={c.t}>
+              <p className='font-semibold text-ink'>{c.t}</p>
+              <ul className='mt-3 space-y-2 text-slate-500'>
+                {c.l.map(([label, href]) => (
+                  <li key={c.t + label}><Link href={href} className='hover:text-ink'>{label}</Link></li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
-        <div className='text-sm'>
-          <p className='font-semibold text-white'>Explore</p>
-          <ul className='mt-2 space-y-1'>
-            <li><Link href='/accounts' className='hover:text-brand'>Account types</Link></li>
-            <li><Link href='/markets' className='hover:text-brand'>Markets</Link></li>
-            <li><Link href='/conditions' className='hover:text-brand'>Trading conditions</Link></li>
-            <li><Link href='/platforms' className='hover:text-brand'>Platforms</Link></li>
-            <li><Link href='/help' className='hover:text-brand'>Help and support</Link></li>
-          </ul>
-        </div>
-        <div className='text-sm'>
-          <p className='font-semibold text-white'>Account</p>
-          <ul className='mt-2 space-y-1'>
-            <li><Link href='/login' className='hover:text-brand'>Sign in</Link></li>
-            <li><Link href='/register' className='hover:text-brand'>Open an account</Link></li>
-          </ul>
+        <div className='mt-12 space-y-3 border-t border-slate-200 pt-8 text-xs leading-5 text-slate-500'>
+          <p>{DISCLAIMER}</p>
+          <p>No real money is deposited, traded or withdrawn on this platform, and it is not a financial service. Account types, spreads, commissions and leverage shown here are illustrative simulator settings.</p>
+          <p>The information on this website is not investment advice or a recommendation to trade any financial instrument.</p>
         </div>
       </div>
-      <div className='border-t border-white/10 px-4 py-5 text-center text-xs'>{DISCLAIMER}</div>
     </footer>
   );
 }
