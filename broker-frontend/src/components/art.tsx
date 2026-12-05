@@ -1,51 +1,107 @@
-const candles: [number, number, number][] = [
-  [92, 104, 1], [88, 100, 1], [90, 102, 0], [84, 96, 1], [78, 92, 1], [80, 90, 0], [72, 86, 1],
-  [66, 80, 1], [68, 78, 0], [58, 72, 1], [52, 66, 1], [48, 60, 1], [50, 58, 0], [40, 54, 1],
-];
+const BAND = 20;
+const X0 = 10;
+const STEP = 7.4;
 
-/* Original app-style mockup used as decoration. Numbers are illustrative. */
-export function PhoneApp() {
+// Deterministic pseudo-random candles (same output on server and client). y grows downward, so a falling y is a rising price.
+function makeCandles() {
+  let seed = 11;
+  const rnd = () => {
+    seed = (seed * 9301 + 49297) % 233280;
+    return seed / 233280;
+  };
+  let price = 232;
+  const out: { o: number; c: number; h: number; l: number }[] = [];
+  for (let i = 0; i < 30; i++) {
+    const drift = i < 17 ? 0.4 : -9;
+    const o = price;
+    const c = o + drift + (rnd() - 0.5) * 12;
+    const h = Math.min(o, c) - rnd() * 7;
+    const l = Math.max(o, c) + rnd() * 7;
+    out.push({ o: +o.toFixed(1), c: +c.toFixed(1), h: +h.toFixed(1), l: +l.toFixed(1) });
+    price = c;
+  }
+  return out;
+}
+const CANDLES = makeCandles();
+
+/* Original trading-app mockup used as decoration. All numbers are illustrative. */
+export function PhoneApp({ fade = false }: { fade?: boolean }) {
+  const mid = CANDLES.map((c, i) => [+(X0 + i * STEP + 2).toFixed(1), (c.o + c.c) / 2] as const);
+  const upper = mid.map(([x, y]) => `${x},${(y - BAND).toFixed(1)}`).join(' ');
+  const lower = mid.map(([x, y]) => `${x},${(y + BAND).toFixed(1)}`).join(' ');
+  const lastY = CANDLES[CANDLES.length - 1].c;
+  const entryY = 214;
   return (
-    <div aria-hidden='true' className='mx-auto w-[236px] rounded-[2.2rem] border-[7px] border-slate-600 bg-slate-950 p-3 shadow-2xl shadow-black/60'>
-      <div className='mx-auto h-3.5 w-16 rounded-full bg-black' />
-      <div className='mt-3 flex items-center justify-between px-1 text-[10px] text-slate-400'>
-        <span className='font-semibold text-slate-200'>EURUSD</span>
-        <span className='rounded bg-slate-800 px-1.5 py-0.5 text-[9px]'>M15</span>
+    <div aria-hidden='true' className='relative mx-auto w-[250px]'>
+      <div className='rounded-[2.7rem] bg-gradient-to-b from-slate-400 via-slate-600 to-slate-800 p-[3px] shadow-2xl shadow-black/70'>
+        <div className='rounded-[2.6rem] bg-black p-[5px]'>
+          <div className='relative h-[500px] overflow-hidden rounded-[2.2rem] bg-[#0a0e13]'>
+            <div className='absolute left-1/2 top-2 h-5 w-[74px] -translate-x-1/2 rounded-full bg-black' />
+            <div className='flex items-center justify-between px-6 pt-3 text-[10px] font-semibold text-white'>
+              <span>15:04</span>
+              <span className='flex items-center gap-1'>
+                <svg width='14' height='9' viewBox='0 0 14 9' fill='white'><rect x='0' y='6' width='2.5' height='3' rx='.5' /><rect x='4' y='4' width='2.5' height='5' rx='.5' /><rect x='8' y='2' width='2.5' height='7' rx='.5' /><rect x='12' y='0' width='2' height='9' rx='.5' /></svg>
+                <svg width='12' height='9' viewBox='0 0 12 9' fill='none' stroke='white' strokeWidth='1.3' strokeLinecap='round'><path d='M1 3.2C4 .5 8 .5 11 3.2' /><path d='M3 5.4c1.8-1.4 4.2-1.4 6 0' /><circle cx='6' cy='7.6' r='.6' fill='white' /></svg>
+                <svg width='20' height='9' viewBox='0 0 20 9' fill='none'><rect x='.5' y='.5' width='16' height='8' rx='2.2' stroke='white' opacity='.6' /><rect x='2' y='2' width='11' height='5' rx='1.2' fill='white' /><rect x='17.5' y='3' width='1.8' height='3' rx='.8' fill='white' opacity='.6' /></svg>
+              </span>
+            </div>
+
+            <div className='mt-5 flex items-center justify-between px-4'>
+              <div className='flex items-center gap-2'>
+                <span className='flex h-6 w-6 items-center justify-center rounded-full bg-amber-400 text-[8px] font-bold text-amber-950'>XA</span>
+                <span className='text-xs font-semibold text-white'>XAUUSD</span>
+              </div>
+              <span className='rounded-md bg-slate-800 px-2 py-1 text-[10px] font-medium text-white'>2,654.32 USD</span>
+            </div>
+
+            <svg viewBox='0 0 250 300' className='mt-2 w-full' fill='none'>
+              {[30, 90, 150, 210, 270].map((y) => (
+                <line key={y} x1='0' x2='250' y1={y} y2={y} stroke='#1b2530' strokeWidth='0.6' />
+              ))}
+              {['2,680', '2,670', '2,660', '2,650', '2,640'].map((t, i) => (
+                <text key={t} x='214' y={26 + i * 60} fontSize='7' fill='#64748b'>{t}</text>
+              ))}
+              <polyline points={upper} stroke='#8b5cf6' strokeWidth='1.2' opacity='0.9' />
+              <polyline points={lower} stroke='#7c3aed' strokeWidth='1' opacity='0.7' />
+              {CANDLES.map((c, i) => {
+                const x = +(X0 + i * STEP).toFixed(1);
+                const up = c.c < c.o;
+                const color = up ? '#facc15' : '#a16207';
+                const top = Math.min(c.o, c.c);
+                const h = Math.max(Math.abs(c.o - c.c), 1.5);
+                return (
+                  <g key={i}>
+                    <line x1={x + 2} x2={x + 2} y1={c.h} y2={c.l} stroke={color} strokeWidth='0.9' />
+                    <rect x={x} y={top} width='4' height={h} fill={color} />
+                  </g>
+                );
+              })}
+              <line x1='0' x2='206' y1={entryY} y2={entryY} stroke='#ef4444' strokeWidth='0.8' strokeDasharray='3 3' />
+              <rect x='0' y={entryY - 6} width='46' height='12' rx='2' fill='#ef4444' />
+              <text x='4' y={entryY + 3} fontSize='7' fontWeight='600' fill='white'>SELL +2.44</text>
+              <line x1='0' x2='206' y1={lastY} y2={lastY} stroke='#3b82f6' strokeWidth='0.8' strokeDasharray='3 3' />
+              <rect x='206' y={lastY - 6} width='44' height='12' rx='2' fill='#3b82f6' />
+              <text x='210' y={lastY + 3} fontSize='7' fontWeight='600' fill='white'>2,654.3</text>
+              <rect x='206' y={lastY + 9} width='44' height='12' rx='2' fill='#0ea5e9' />
+              <text x='210' y={lastY + 18} fontSize='7' fontWeight='600' fill='white'>2,650.1</text>
+            </svg>
+
+            <div className='absolute inset-x-0 bottom-0 bg-[#0a0e13] px-3 pb-3 pt-2'>
+              <div className='grid grid-cols-2 gap-2 text-center text-white'>
+                <div className='rounded-lg bg-red-500 py-1.5 text-[10px] font-semibold'>SELL<span className='block text-xs'>2,654.18</span></div>
+                <div className='rounded-lg bg-blue-500 py-1.5 text-[10px] font-semibold'>BUY<span className='block text-xs'>2,654.46</span></div>
+              </div>
+              <div className='mt-2 flex justify-around text-[9px] text-slate-500'>
+                {['Quotes', 'Chart', 'Trade', 'History'].map((t, i) => (
+                  <span key={t} className={i === 1 ? 'font-semibold text-brand' : ''}>{t}</span>
+                ))}
+              </div>
+              <div className='mx-auto mt-2 h-1 w-20 rounded-full bg-slate-600' />
+            </div>
+          </div>
+        </div>
       </div>
-      <div className='mt-1 px-1'>
-        <p className='text-2xl font-semibold text-white'>1.0842<span className='text-sm text-slate-400'>5</span></p>
-        <p className='text-[10px] text-green-400'>+0.18% &nbsp; +19 pts</p>
-      </div>
-      <svg viewBox='0 0 200 130' className='mt-2 w-full' fill='none'>
-        {[20, 45, 70, 95, 120].map((y) => (
-          <line key={y} x1='0' x2='200' y1={y} y2={y} stroke='#1e293b' strokeWidth='0.6' />
-        ))}
-        <line x1='0' x2='200' y1='52' y2='52' stroke='#ffe600' strokeWidth='0.8' strokeDasharray='3 3' />
-        {candles.map(([top, bottom, up], i) => {
-          const x = 10 + i * 13.5;
-          const color = up ? '#22c55e' : '#ef4444';
-          return (
-            <g key={i}>
-              <line x1={x + 3} x2={x + 3} y1={top - 6} y2={bottom + 6} stroke={color} strokeWidth='1' />
-              <rect x={x} y={top} width='6' height={bottom - top} rx='1' fill={color} />
-            </g>
-          );
-        })}
-      </svg>
-      <div className='mt-2 grid grid-cols-2 gap-2 text-center text-white'>
-        <div className='rounded-lg bg-red-500 py-1.5 text-[10px] font-semibold'>SELL<span className='block text-xs'>1.08418</span></div>
-        <div className='rounded-lg bg-blue-500 py-1.5 text-[10px] font-semibold'>BUY<span className='block text-xs'>1.08422</span></div>
-      </div>
-      <div className='mt-3 space-y-1.5 px-1 text-[10px]'>
-        {[['Balance', '10,000.00'], ['Equity', '10,012.40'], ['Free margin', '9,880.15']].map(([k, v]) => (
-          <div key={k} className='flex justify-between'><span className='text-slate-500'>{k}</span><span className='text-slate-200'>{v}</span></div>
-        ))}
-      </div>
-      <div className='mt-3 flex justify-around border-t border-slate-800 pt-2 text-[9px] text-slate-500'>
-        {['Quotes', 'Chart', 'Trade', 'History'].map((t, i) => (
-          <span key={t} className={i === 1 ? 'font-semibold text-brand' : ''}>{t}</span>
-        ))}
-      </div>
+      {fade && <div className='pointer-events-none absolute inset-x-[-20px] bottom-0 h-48 bg-gradient-to-t from-navy via-navy/85 to-transparent' />}
     </div>
   );
 }

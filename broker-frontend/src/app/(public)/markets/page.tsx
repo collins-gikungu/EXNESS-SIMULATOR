@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { CtaBand } from '@/components/CtaBand';
+import { InstrumentsTable } from '@/components/InstrumentsTable';
 import { PageHero } from '@/components/PageHero';
-import { INSTRUMENTS, MARKETS } from '@/lib/content';
+import { MARKETS } from '@/lib/content';
 
 export default function MarketsPage() {
   return (
@@ -27,25 +28,10 @@ export default function MarketsPage() {
 
       <section className='bg-navy text-white'>
         <div className='mx-auto max-w-5xl px-4 py-20'>
-          <h2 className='text-center text-3xl font-semibold'>Instruments at a glance</h2>
-          <div className='mt-10 overflow-x-auto'>
-            <table className='w-full min-w-[560px] text-left text-sm'>
-              <thead>
-                <tr className='border-b border-slate-700 text-xs text-slate-400'><th className='py-3 font-medium'>Instrument</th><th className='py-3 font-medium'>Leverage</th><th className='py-3 font-medium'>Avg. spread*</th><th className='py-3 font-medium'>Category</th></tr>
-              </thead>
-              <tbody>
-                {INSTRUMENTS.map((i) => (
-                  <tr key={i.s} className='border-b border-slate-800'>
-                    <td className='py-4'><span className='font-semibold'>{i.s}</span><span className='block text-xs text-slate-400'>{i.n}</span></td>
-                    <td className='py-4 font-medium'>Customizable</td>
-                    <td className='py-4 font-medium text-sky-300'>{i.spread}</td>
-                    <td className='py-4 text-slate-300'>{i.cat}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className='mt-6 text-center text-[11px] text-slate-500'>*Illustrative values for the simulation. Actual simulated spreads depend on the account type and the trading conditions configuration.</p>
+          <h2 className='text-center text-2xl font-semibold md:text-3xl'>Instruments at a glance</h2>
+          <p className='mx-auto mt-2 max-w-md text-center text-xs text-slate-400'>A sample of what you can practise with in the MT5 Simulator.</p>
+          <InstrumentsTable />
+          <p className='mt-6 text-center text-[11px] text-slate-500'>*Illustrative values for the simulation. Simulated spreads and swap settings depend on the account type and the trading conditions configuration.</p>
         </div>
       </section>
 
