@@ -2,7 +2,8 @@ import Link from 'next/link';
 import { GuideArtConnect, GuideArtStart, GuideArtTypes, LedgerCard, PhoneApp, Terminal } from '@/components/art';
 import { CtaBand } from '@/components/CtaBand';
 import { HeroBackdrop } from '@/components/HeroBackdrop';
-import { ACCOUNT_TYPES, INSTRUMENTS } from '@/lib/content';
+import { InstrumentsTable } from '@/components/InstrumentsTable';
+import { ACCOUNT_TYPES } from '@/lib/content';
 
 const steps = [
   { n: '1', t: 'Register', d: 'Create your free customer profile with an email and password.' },
@@ -42,48 +43,32 @@ export default function Home() {
         </div>
       </section>
 
-      <section className='bg-navy text-white'>
-        <div className='mx-auto max-w-5xl px-4 py-20'>
-          <h2 className='mx-auto max-w-xl text-center text-3xl font-semibold md:text-4xl'>Trading conditions built for practice</h2>
-          <p className='mx-auto mt-3 max-w-xl text-center text-sm text-slate-300'>Configurable conditions that let you rehearse the way real brokers work.</p>
-          <div className='mt-14 grid items-center gap-10 md:grid-cols-[1fr_auto_1fr]'>
-            <div className='space-y-8 md:text-right'>
+      <section className='overflow-hidden bg-navy text-white'>
+        <div className='mx-auto max-w-5xl px-4 pb-24 pt-20'>
+          <h2 className='mx-auto max-w-md text-center text-3xl font-semibold'>Trading conditions built for practice</h2>
+          <p className='mx-auto mt-3 max-w-md text-center text-xs text-slate-400'>Configurable conditions that let you rehearse the way real brokers work.</p>
+          <div className='mt-12 grid items-center gap-8 md:grid-cols-[1fr_auto_1fr]'>
+            <div className='space-y-7 md:text-right'>
               {leftFeatures.map((f) => (
-                <div key={f.t}><h3 className='font-semibold text-brand'>{f.t}</h3><p className='mt-1 text-sm text-slate-300'>{f.d}</p></div>
+                <div key={f.t} className='md:ml-auto md:max-w-[230px]'><h3 className='text-sm font-semibold text-brand'>{f.t}</h3><p className='mt-1 text-xs leading-5 text-slate-300'>{f.d}</p></div>
               ))}
             </div>
-            <PhoneApp />
-            <div className='space-y-8'>
+            <PhoneApp fade />
+            <div className='space-y-7'>
               {rightFeatures.map((f) => (
-                <div key={f.t}><h3 className='font-semibold text-brand'>{f.t}</h3><p className='mt-1 text-sm text-slate-300'>{f.d}</p></div>
+                <div key={f.t} className='md:max-w-[230px]'><h3 className='text-sm font-semibold text-brand'>{f.t}</h3><p className='mt-1 text-xs leading-5 text-slate-300'>{f.d}</p></div>
               ))}
             </div>
           </div>
 
-          <h2 className='mt-24 text-center text-2xl font-semibold md:text-3xl'>Instruments to practise with</h2>
-          <p className='mx-auto mt-3 max-w-xl text-center text-sm text-slate-300'>Forex, metals, indices, energies and crypto, with leverage and spreads set by account type.</p>
-          <div className='mt-10 overflow-x-auto'>
-            <table className='w-full min-w-[560px] text-left text-sm'>
-              <thead>
-                <tr className='border-b border-slate-700 text-xs text-slate-400'><th className='py-3 font-medium'>Instrument</th><th className='py-3 font-medium'>Leverage</th><th className='py-3 font-medium'>Avg. spread*</th><th className='py-3 font-medium'>Category</th></tr>
-              </thead>
-              <tbody>
-                {INSTRUMENTS.map((i) => (
-                  <tr key={i.s} className='border-b border-slate-800'>
-                    <td className='py-4'><span className='font-semibold'>{i.s}</span><span className='block text-xs text-slate-400'>{i.n}</span></td>
-                    <td className='py-4 font-medium'>Customizable</td>
-                    <td className='py-4 font-medium text-sky-300'>{i.spread}</td>
-                    <td className='py-4 text-slate-300'>{i.cat}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <h2 className='relative z-10 -mt-20 text-center text-2xl font-semibold'>Instruments to practise with</h2>
+          <p className='mx-auto mt-2 max-w-md text-center text-xs text-slate-400'>Forex, metals, indices, energies and crypto, with leverage and spreads set by account type.</p>
+          <InstrumentsTable />
           <div className='mt-8 flex justify-center gap-3'>
             <Link href='/register' className='btn btn-primary'>Register</Link>
             <Link href='/markets' className='btn bg-slate-800 text-white hover:bg-slate-700'>All markets</Link>
           </div>
-          <p className='mx-auto mt-6 max-w-2xl text-center text-[11px] leading-4 text-slate-500'>*Illustrative values for the simulation. Simulated spreads depend on the account type and the trading conditions configuration.</p>
+          <p className='mx-auto mt-6 max-w-2xl text-center text-[11px] leading-4 text-slate-500'>*Illustrative values for the simulation. Simulated spreads and swap settings depend on the account type and the trading conditions configuration.</p>
         </div>
       </section>
 
