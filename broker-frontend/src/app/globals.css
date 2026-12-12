@@ -32,31 +32,62 @@
   }
 }
 
-/* Hero backdrop: original 3D rings that rotate and morph between a circle and a rounded square. */
-@keyframes hx-rotate {
-  from { transform: rotateX(64deg) rotateZ(0deg); }
-  to { transform: rotateX(64deg) rotateZ(360deg); }
-}
-@keyframes hx-morph {
-  0%, 100% { border-radius: 50%; }
-  50% { border-radius: 22%; }
-}
+/* Hero backdrop: a dimensional logo that continuously morphs from e to x. */
 .hx-stage {
   perspective: 1400px;
 }
-.hx-ring {
+.hx-logo-morph {
+  position: relative;
+  width: clamp(15rem, 36vw, 32rem);
+  height: clamp(15rem, 36vw, 32rem);
+  transform-style: preserve-3d;
+  animation: hx-logo-orbit 14s ease-in-out infinite;
+}
+.hx-glyph {
   position: absolute;
   inset: 0;
-  margin: auto;
-  border-style: solid;
-  transform-style: preserve-3d;
-  animation-name: hx-rotate, hx-morph;
-  animation-timing-function: linear, ease-in-out;
-  animation-iteration-count: infinite, infinite;
+  display: grid;
+  place-items: center;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(15rem, 36vw, 32rem);
+  font-weight: 500;
+  line-height: .8;
+  letter-spacing: -.12em;
+  color: rgba(255, 230, 0, .25);
+  text-shadow: 1px 1px 0 rgba(13, 17, 28, .1), 2px 2px 0 rgba(13, 17, 28, .08), 3px 3px 0 rgba(13, 17, 28, .06);
+  transform-origin: center;
+  will-change: opacity, transform;
+}
+.hx-glyph-e {
+  animation: hx-e-to-x 14s ease-in-out infinite;
+}
+.hx-glyph-x {
+  animation: hx-x-to-e 14s ease-in-out infinite;
+}
+@keyframes hx-logo-orbit {
+  0%, 100% { transform: rotateX(10deg) rotateY(-12deg) rotateZ(-4deg); }
+  50% { transform: rotateX(-8deg) rotateY(12deg) rotateZ(4deg); }
+}
+@keyframes hx-e-to-x {
+  0%, 38% { opacity: 1; transform: rotateY(0deg) rotateZ(0deg) scale(1); }
+  48%, 52% { opacity: 0; transform: rotateY(90deg) rotateZ(45deg) scale(.72); }
+  62%, 100% { opacity: 0; transform: rotateY(90deg) rotateZ(45deg) scale(.72); }
+}
+@keyframes hx-x-to-e {
+  0%, 38% { opacity: 0; transform: rotateY(-90deg) rotateZ(-45deg) scale(.72); }
+  48%, 52% { opacity: 1; transform: rotateY(0deg) rotateZ(0deg) scale(1); }
+  62%, 88% { opacity: 1; transform: rotateY(0deg) rotateZ(0deg) scale(1); }
+  100% { opacity: 0; transform: rotateY(-90deg) rotateZ(-45deg) scale(.72); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hx-ring {
+  .hx-logo-morph,
+  .hx-glyph {
     animation: none;
-    transform: rotateX(64deg);
+  }
+  .hx-glyph-e {
+    opacity: 1;
+  }
+  .hx-glyph-x {
+    opacity: 0;
   }
 }
